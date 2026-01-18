@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trangloton</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fff0f3;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Trang 1: Câu hỏi */
+        #page-question {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Trang 2: Kết quả (Mặc định ẩn) */
+        #page-result {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 200px; /* Tránh nhảy layout khi nút to lên */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+        #btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 999; /* Luôn nằm trên */
+        }
+
+        #btn-no {
+            background-color: #adb5bd;
+            color: white;
+        }
+
+        .heart-img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-question">
+        <img src="https://i.pinimg.com/originals/65/9b/ff/659bff03f9914c995c916042867902a7.gif">
+        <h1>Bạn có thích tui khôn? 🥺</h1>
+        <div class="btn-container">
+            <button id="btn-yes">CÓ! ❤️</button>
+            <button id="btn-no">Không... 😢</button>
+        </div>
+    </div>
+
+    <div id="page-result">
+        <img src="https://i.pinimg.com/originals/4b/e0/bc/4be0bc16923d060d5226b01d2f218baa.gif">
+        <h1> Vậy hả, kệ bạn chứ😝 </h1>
+       
+    </div>
+
+    <script>
+        const pageQuestion = document.getElementById('page-question');
+        const pageResult = document.getElementById('page-result');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+
+        let yesScale = 1;
+        let noScale = 1;
+
+       // Khi nhấn nút KHÔNG
+        btnNo.addEventListener('click', () => {
+            // Nút Có to lên
+            yesScale += 0.4;
+            btnYes.style.transform = `scale(${yesScale})`;
+
+            // Nút Không nhỏ lại
+            noScale -= 0.15;
+            btnNo.style.transform = `scale(${noScale})`;
+
+            // Nếu nút Không quá nhỏ thì biến mất
+            if (noScale <= 0.2) {
+                btnNo.style.opacity = '0';
+                btnNo.style.pointerEvents = 'none';
+            }
+        });
+
+
+        // Khi nhấn nút CÓ (Chuyển trang)
+        btnYes.addEventListener('click', () => {
+            pageQuestion.style.display = 'none'; // Ẩn trang 1
+            pageResult.style.display = 'flex';   // Hiện trang 2
+        });
+    </script>
+
+</body>
+</html>
